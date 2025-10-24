@@ -175,33 +175,41 @@ export default function ActiveCallScreen({ onEndCall, prospect, conversationUrl 
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center text-center p-4">
-      {/* Header Bar */}
-      <div className="w-full max-w-3xl flex items-center justify-between mb-6">
+      {/* Status moved inside avatar and header controls removed */}
+      
+      {/* Prospect Avatar and Status Inside Circle */}
+      <div className="w-40 h-40 rounded-full bg-yellow-500/20 border-2 border-yellow-500 flex flex-col items-center justify-center mb-6">
+        <span className="text-6xl text-yellow-300 font-bold">{prospect.avatar_initial}</span>
+        <div
+          className={`mt-2 px-3 py-1 rounded-full text-xs font-medium ${
+            isConnected ? 'bg-green-600 text-white' : 'bg-yellow-600 text-white'
+          }`}
+        >
+          {isConnected ? 'Connected' : 'Connecting...'}
+        </div>
+      </div>
+
+      {/* Name and Role */}
+      <h1 className="text-4xl font-bold text-white mb-2">{prospect.name}</h1>
+      <p className="text-xl text-gray-400 mb-4">{prospect.role}</p>
+
+      {/* Call Controls under role: Hang Up and Mute/Unmute toggle */}
+      <div className="flex items-center gap-4 mb-8">
         <Button onClick={handleEndCall} variant="destructive" className="cursor-pointer">
           <Icon icon="mdi:phone-hangup" className="w-5 h-5 mr-2" />
           Hang Up
         </Button>
-        <div className={`px-4 py-2 rounded-full text-sm ${
-          isConnected ? 'bg-green-600 text-white' : 'bg-yellow-600 text-white'
-        }`}>
-          {isConnected ? 'Connected' : 'Connecting...'}
-        </div>
         <Button
           onClick={handleMuteToggle}
-          variant={isMuted ? "secondary" : "outline"}
+          variant={isMuted ? 'secondary' : 'outline'}
           className="cursor-pointer"
         >
-          <Icon icon={isMuted ? "mdi:microphone-off" : "mdi:microphone"} className="w-5 h-5 mr-2" />
-          {isMuted ? "Unmute" : "Mute"}
+          <Icon icon={isMuted ? 'mdi:microphone-off' : 'mdi:microphone'} className="w-5 h-5 mr-2" />
+          {isMuted ? 'Unmute' : 'Mute'}
         </Button>
       </div>
 
-      {/* Prospect Avatar and Name */}
-      <div className="w-40 h-40 rounded-full bg-yellow-500/20 border-2 border-yellow-500 flex items-center justify-center mb-6">
-        <span className="text-6xl text-yellow-300 font-bold">{prospect.avatar_initial}</span>
-      </div>
-      <h1 className="text-4xl font-bold text-white mb-2">{prospect.name}</h1>
-      <p className="text-xl text-gray-400 mb-8">{prospect.role}</p>
+      {/* Connection Status message (kept subtle below controls) */}
       <p className={`text-lg mb-12 ${
         isConnected 
           ? 'text-green-300' 
@@ -212,23 +220,7 @@ export default function ActiveCallScreen({ onEndCall, prospect, conversationUrl 
         {connectionStatus}
       </p>
 
-      {/* Microphone Controls */}
-      <div className="flex gap-6">
-        <button
-          onClick={() => setIsMuted(false)}
-          className={`px-6 py-3 rounded-full border-2 ${isMuted ? 'border-gray-500 text-gray-500' : 'border-green-500 text-green-500'} hover:opacity-80`}
-        >
-          <Icon icon="mdi:microphone" className="w-5 h-5 mr-2 inline-block" />
-          Enable Mic
-        </button>
-        <button
-          onClick={() => setIsMuted(true)}
-          className={`px-6 py-3 rounded-full border-2 ${isMuted ? 'border-red-500 text-red-500' : 'border-gray-500 text-gray-500'} hover:opacity-80`}
-        >
-          <Icon icon="mdi:microphone-off" className="w-5 h-5 mr-2 inline-block" />
-          Disable Mic
-        </button>
-      </div>
+      {/* Removed separate Enable/Disable mic buttons to keep single toggle */}
     </div>
   )
 }
